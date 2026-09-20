@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -9,13 +10,23 @@ app = FastAPI(
     version="0.1.0",
 )
 
-import os
+# Allowed origins for CORS: local development + production frontend
+origins = [
+    "http://localhost:3000",
+    "http://localhost:5173",
+]
 
-frontend_url = os.getenv("FRONTEND_URL", "http://localhost:3000")
+frontend_url_env = os.getenv(
+    "FRONTEND_URL", "https://frontend-orcin-nu-85.vercel.app"
+)
+for origin in frontend_url_env.split(","):
+    cleaned = origin.strip().rstrip("/")
+    if cleaned and cleaned not in origins:
+        origins.append(cleaned)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[frontend_url, "http://localhost:3000"],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
