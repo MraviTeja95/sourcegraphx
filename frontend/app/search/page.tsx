@@ -62,8 +62,8 @@ function SearchContent() {
         <section className="search-results-section" aria-labelledby="search-results-title">
           <div className="search-results-heading"><div><p className="section-kicker">RESULTS</p><h2 id="search-results-title">{heading}</h2></div>{status === "success" && <span className="count-label">{results.length} matches</span>}</div>
           {status === "idle" && <div className="search-state"><span className="state-mark">⌕</span><strong>Start with a project or package name</strong><span>Results are powered by the live SourceGraphX graph.</span></div>}
-          {status === "loading" && <div className="search-state"><span className="spinner" /><strong>Searching...</strong><span>Following names across the project graph.</span></div>}
-          {status === "error" && <div className="search-state"><strong>Failed to search the graph</strong><span>Check that the FastAPI backend is running and try again.</span></div>}
+          {status === "loading" && <div className="search-state"><span className="spinner" /><strong>Searching...</strong><span>Following names across the graph. The first visit may take about a minute while the server wakes up.</span></div>}
+          {status === "error" && <div className="search-state"><strong>Failed to search the graph</strong><span>The graph service may be waking up. Try again to reconnect.</span><button className="repo-button" type="button" onClick={() => window.location.reload()}>Retry connection</button></div>}
           {status === "success" && results.length === 0 && <div className="search-state"><strong>No results found</strong><span>Try a broader project or package name.</span></div>}
           {status === "success" && results.length > 0 && <SearchResults results={results} />}
         </section>

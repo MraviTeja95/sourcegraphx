@@ -12,7 +12,7 @@ export function Header() {
         <Link href="/search">Search</Link>
         <a href={`${(process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/+$/, "")}/docs`} target="_blank" rel="noreferrer">API docs <span aria-hidden="true">↗</span></a>
       </nav>
-      <span className="status-pill"><span className="status-dot" /> API online</span>
+      <span className="status-pill"><span className="status-dot" /> Graph API</span>
     </header>
   );
 }

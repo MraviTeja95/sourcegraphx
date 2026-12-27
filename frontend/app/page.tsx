@@ -18,11 +18,13 @@ export default function Home() {
   const router = useRouter();
 
   useEffect(() => {
+    let active = true;
     getProjects()
       .then((catalog) => Promise.all(catalog.map((project) => getProject(project.id))))
-      .then(setProjects)
-      .catch(() => setError(true))
-      .finally(() => setLoading(false));
+      .then((nextProjects) => { if (active) setProjects(nextProjects); })
+      .catch(() => { if (active) setError(true); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, []);
 
   // Scroll-reveal for project cards
@@ -89,9 +91,9 @@ export default function Home() {
           <div className="hero-note"><span className="pulse" /> Live graph data from CognoDB <span className="note-divider" /> 91 nodes indexed <span className="note-divider" /> 151 relationships</div>
         </section>
         <section className="explorer container" id="explore" aria-labelledby="explorer-title">
-          <div className="section-heading"><div><p className="section-kicker">THE CATALOG</p><h2 id="explorer-title">Explore projects</h2></div><span className="count-label">{loading ? "Loading" : `${projects.length} projects`}</span></div>
-          {loading && <><div className="loading-label" aria-live="polite">Loading projects...</div><div className="project-grid">{[1, 2, 3, 4, 5, 6].map((item) => <div className="skeleton-card" key={item} />)}</div></>}
-          {error && <div className="state-box"><strong>Failed to load projects</strong><span>Make sure the FastAPI backend is running on port 8000.</span></div>}
+          <div className="section-heading"><div><p className="section-kicker">THE CATALOG</p><h2 id="explorer-title">Explore projects</h2></div><span className="count-label">{loading ? "Loading" : error ? "Unavailable" : `${projects.length} projects`}</span></div>
+          {loading && <><div className="loading-label" aria-live="polite">Connecting to the graph. The first visit may take about a minute while the free server wakes up.</div><div className="project-grid">{[1, 2, 3, 4, 5, 6].map((item) => <div className="skeleton-card" key={item} />)}</div></>}
+          {error && <div className="state-box"><strong>Graph data temporarily unavailable</strong><span>The graph service may still be waking up. Try again to reconnect.</span><button className="repo-button" type="button" onClick={() => window.location.reload()}>Retry connection</button></div>}
           {!loading && !error && projects.length === 0 && <div className="state-box"><strong>No projects found.</strong><span>The catalog is currently empty.</span></div>}
           {!loading && !error && projects.length > 0 && (
             <>
