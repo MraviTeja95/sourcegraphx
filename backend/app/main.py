@@ -14,11 +14,11 @@ app = FastAPI(
 origins = [
     "http://localhost:3000",
     "http://localhost:5173",
+    "https://frontend-orcin-nu-85.vercel.app",
 ]
 
-frontend_url_env = os.getenv(
-    "FRONTEND_URL", "https://frontend-orcin-nu-85.vercel.app"
-)
+# Keep the production origin even when a custom FRONTEND_URL is configured.
+frontend_url_env = os.getenv("FRONTEND_URL", "")
 for origin in frontend_url_env.split(","):
     cleaned = origin.strip().rstrip("/")
     if cleaned and cleaned not in origins:
